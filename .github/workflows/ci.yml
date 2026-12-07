@@ -46,7 +46,7 @@ jobs:
 
       # the version etc/typos.sh runs locally (TYPOS_VERSION there): a newer one knows more misspellings
       - name: Check the spelling
-        uses: crate-ci/typos@v1.52.2
+        uses: crate-ci/typos@v1.53.0
 
   changes:
     name: What changed
