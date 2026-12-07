@@ -41,7 +41,7 @@ services:
       retries: 20
 
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.2-3
+    image: quay.io/keycloak/keycloak:26.8.2-4
     command: ["start-dev"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
@@ -86,7 +86,7 @@ services:
   # The management UI's client keycloak-mcp-ui in the master realm, which a realm import cannot create there. A
   # one-shot job, so the UI can sign people in before demo.sh has run.
   keycloak-init:
-    image: quay.io/keycloak/keycloak:26.8.2-3
+    image: quay.io/keycloak/keycloak:26.8.2-4
     entrypoint: ["/bin/bash", "/ui-client.sh"]
     volumes:
       - ./init/ui-client.sh:/ui-client.sh:ro
@@ -100,7 +100,7 @@ services:
   # and adopts two of its realms; the others are left for the Adopt tab of the management UI. Its data lives in the
   # container: docker compose down throws it away, the next up imports the four realms again.
   keycloak-globex:
-    image: quay.io/keycloak/keycloak:26.8.2-3
+    image: quay.io/keycloak/keycloak:26.8.2-4
     command: ["start-dev", "--import-realm"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
