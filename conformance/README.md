@@ -25,7 +25,7 @@ covers protocol version `2026-07-28` with its stateless requests and header vali
 
 ## Status
 
-135 checks pass, 65 fail, all of them baselined.
+138 checks pass, 63 fail, all of them baselined.
 
 Scenarios that pass: `server-initialize`, `server-session-lifecycle`, `ping`, `logging-set-level`, `tools-list`,
 `tools-call-simple-text`, `tools-call-error`, `server-sse-polling`, `server-sse-multiple-streams`, `resources-list`,
@@ -45,9 +45,8 @@ Baselined, by reason:
 - Resources: none. Realm data is reached through tools.
 - `completion/complete`: not declared.
 - `json-schema-2020-12`: tool schemas are flat by design for small local models; `InputSchema` has no `$defs`/`$ref`.
-- From the MCP extension: an error for mismatching headers carries `id: null` instead of the request's id
-  (`server-stateless`), no `list_changed` notification on a subscription stream, no `data.uri` in the error for an
-  unknown resource (the last two are recommendations).
+- From the MCP extension: no `list_changed` notification on a subscription stream (`server-stateless`, a
+  recommendation).
 
 ## Header validation
 
