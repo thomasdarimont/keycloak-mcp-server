@@ -19,9 +19,8 @@ services:
       KC_HTTP_ENABLED: "true"
       KC_HEALTH_ENABLED: "true"
       # the JWT authorization grant for ID-JAGs (experimental); token exchange delegation needs parameterized scopes
-      # (both preview); the rest are the 26.8 defaults the other examples use
+      # (both preview); the v2 brokering API as in the other examples
       KC_FEATURES: identity-assertion-jwt,token-exchange-delegation,parameterized-scopes,identity-brokering-api:v2
-      KC_FEATURES_DISABLED: twitter-broker
       KC_LOG_LEVEL: info
     volumes:
       - ./realms:/opt/keycloak/data/import:ro

@@ -16,9 +16,8 @@ services:
       KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
       KC_HTTP_ENABLED: "true"
       KC_HEALTH_ENABLED: "true"
-      # 26.8 warns about its deprecated defaults: use the v2 brokering API, drop the Twitter (OAuth 1.0a) broker
+      # 26.8 warns about its deprecated default: use the v2 brokering API
       KC_FEATURES: identity-brokering-api:v2
-      KC_FEATURES_DISABLED: twitter-broker
     volumes:
       # realm demo: service account mcp-admin (realm-admin), users alice, bob, carol, dave, groups
       - ../run-modes/realms:/opt/keycloak/data/import:ro

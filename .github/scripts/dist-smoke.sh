@@ -31,7 +31,7 @@ if [ -n "$REALM" ]; then
   KC_NAME="kcmcp-smoke-keycloak-$$"
   docker run -d --rm --name "$KC_NAME" -p "$KC_PORT:8080" \
     -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
-    -e KC_FEATURES=identity-brokering-api:v2 -e KC_FEATURES_DISABLED=twitter-broker \
+    -e KC_FEATURES=identity-brokering-api:v2 \
     -v "$(cd "$(dirname "$REALM")" && pwd)/$(basename "$REALM"):/opt/keycloak/data/import/realm.json:ro" \
     "$KC_IMAGE" start-dev --import-realm > keycloak-run.log 2>&1 &
   KC_RUN_PID=$!

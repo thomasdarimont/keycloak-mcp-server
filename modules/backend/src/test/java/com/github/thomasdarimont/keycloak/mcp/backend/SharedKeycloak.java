@@ -72,7 +72,6 @@ public final class SharedKeycloak {
             .withEnv("KC_BOOTSTRAP_ADMIN_USERNAME", "admin")
             .withEnv("KC_BOOTSTRAP_ADMIN_PASSWORD", "admin")
             .withEnv("KC_FEATURES", "identity-brokering-api:v2")
-            .withEnv("KC_FEATURES_DISABLED", "twitter-broker")
             .withCommand("start-dev")
             // back-channel logout posts from the container to the test server on the host
             .withExtraHost("host.docker.internal", "host-gateway")

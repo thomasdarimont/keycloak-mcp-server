@@ -41,7 +41,6 @@ services:
       KC_HEALTH_ENABLED: "true"
       # token exchange delegation (the user login of the MCP instance) needs parameterized scopes, both preview
       KC_FEATURES: token-exchange-delegation,parameterized-scopes,identity-brokering-api:v2
-      KC_FEATURES_DISABLED: twitter-broker
     ports:
       - "127.0.0.1:8093:8080"
     depends_on:

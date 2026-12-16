@@ -4,12 +4,9 @@
 #            must pass.
 #   nightly  Keycloak's nightly build: an early warning that a coming release changes the Admin API. Allowed to
 #            fail; a failure shows up as a warning on the run, not a red build.
-#            Disabled for now: the nightly no longer knows the twitter-broker feature that the test resources
-#            disable (KC_FEATURES_DISABLED), so Keycloak does not start. To enable it again, add this entry to
-#            the default matrix below:
-#              {"name":"nightly","image":"quay.io/keycloak/keycloak:nightly","experimental":true}
 #
-# Runs on pull requests and pushes to main, every Monday, and on demand with any image (the nightly included).
+# Runs on pull requests and pushes to main, every Monday (nightly changes without a commit here), and on demand
+# with any image.
 name: Keycloak versions
 
 on:
@@ -44,7 +41,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(github.event.inputs.image != '' && format('[{{"name":"{0}","image":"{0}","experimental":false}}]', github.event.inputs.image) || '[{"name":"26.8.0 (oldest)","image":"quay.io/keycloak/keycloak:26.8.0","experimental":false}]') }}
+        include: ${{ fromJSON(github.event.inputs.image != '' && format('[{{"name":"{0}","image":"{0}","experimental":false}}]', github.event.inputs.image) || '[{"name":"26.8.0 (oldest)","image":"quay.io/keycloak/keycloak:26.8.0","experimental":false},{"name":"nightly","image":"quay.io/keycloak/keycloak:nightly","experimental":true}]') }}
     steps:
       - uses: actions/checkout@v7
 

@@ -19,7 +19,6 @@ services:
       # token exchange delegation needs parameterized scopes (both preview): the server acts for the logged-in user
       # with a delegated token
       KC_FEATURES: token-exchange-delegation,parameterized-scopes,identity-brokering-api:v2
-      KC_FEATURES_DISABLED: twitter-broker
       KC_LOG_LEVEL: info
     volumes:
       - ./realms:/opt/keycloak/data/import:ro

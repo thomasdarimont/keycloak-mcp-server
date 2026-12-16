@@ -62,7 +62,6 @@ public class ExchangeTestResource implements QuarkusTestResourceLifecycleManager
             .withEnv("KC_BOOTSTRAP_ADMIN_USERNAME", "admin")
             .withEnv("KC_BOOTSTRAP_ADMIN_PASSWORD", "admin")
             .withEnv("KC_FEATURES", "token-exchange-delegation,parameterized-scopes,identity-brokering-api:v2")
-            .withEnv("KC_FEATURES_DISABLED", "twitter-broker")
             .withCommand("start-dev")
             .waitingFor(
                     Wait.forLogMessage(".*Keycloak .* started in .*\\n", 1).withStartupTimeout(Duration.ofMinutes(3)));

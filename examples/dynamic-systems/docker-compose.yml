@@ -62,9 +62,8 @@ services:
       KC_HTTP_ENABLED: "true"
       KC_HEALTH_ENABLED: "true"
       # token exchange delegation (the user login of mcp-users) needs parameterized scopes, both preview.
-      # 26.8 warns about its deprecated defaults: use the v2 brokering API, drop the Twitter (OAuth 1.0a) broker
+      # 26.8 warns about its deprecated default: use the v2 brokering API
       KC_FEATURES: token-exchange-delegation,parameterized-scopes,identity-brokering-api:v2
-      KC_FEATURES_DISABLED: twitter-broker
     volumes:
       - ../../.certs:/certs:ro
     ports:
@@ -117,7 +116,6 @@ services:
       # token exchange delegation: Globex' people log in at its master realm and act with their own roles
       # (globex-login.sh)
       KC_FEATURES: token-exchange-delegation,parameterized-scopes,identity-brokering-api:v2
-      KC_FEATURES_DISABLED: twitter-broker
     volumes:
       - ./realms-globex:/opt/keycloak/data/import:ro
       - ../../.certs:/certs:ro

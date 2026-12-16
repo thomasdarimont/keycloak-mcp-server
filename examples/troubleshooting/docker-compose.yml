@@ -18,7 +18,6 @@ services:
       KC_HTTP_ENABLED: "true"
       KC_HEALTH_ENABLED: "true"
       KC_FEATURES: identity-brokering-api:v2
-      KC_FEATURES_DISABLED: twitter-broker
       KC_LOG_LEVEL: info
     volumes:
       - ./realms:/opt/keycloak/data/import:ro

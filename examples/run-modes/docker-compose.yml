@@ -33,9 +33,8 @@ services:
       KC_HTTP_ENABLED: "true"
       KC_HEALTH_ENABLED: "true"
       # token exchange delegation (the user login of env/user-login.env) needs parameterized scopes, both preview.
-      # 26.8 warns about its deprecated defaults: use the v2 brokering API, drop the Twitter (OAuth 1.0a) broker
+      # 26.8 warns about its deprecated default: use the v2 brokering API
       KC_FEATURES: token-exchange-delegation,parameterized-scopes,identity-brokering-api:v2
-      KC_FEATURES_DISABLED: twitter-broker
       KC_LOG_LEVEL: info
     ports:
       - "127.0.0.1:8080:8080"
