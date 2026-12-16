@@ -283,7 +283,11 @@ public class ExchangeTestResource implements QuarkusTestResourceLifecycleManager
     /** A minimal browser: cookies per host, redirects followed by hand, forms posted. */
     static final class Browser {
         private static final Pattern ACTION = Pattern.compile("action=\"([^\"]+)\"");
-        private static final Pattern CODE_FIELD = Pattern.compile("name=\"code\" value=\"([^\"]+)\"");
+        /**
+         * The consent form's hidden field: {@code code} up to Keycloak 26.8,
+         * {@code session_code} after it.
+         */
+        private static final Pattern CODE_FIELD = Pattern.compile("name=\"((?:session_)?code)\" value=\"([^\"]+)\"");
         private final HttpClient client = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NEVER).build();
         private final Map<String, String> cookies = new LinkedHashMap<>();
 
@@ -328,7 +332,8 @@ public class ExchangeTestResource implements QuarkusTestResourceLifecycleManager
                     }
                     r = send(HttpRequest.newBuilder(URI.create(target))
                         .header("Content-Type", "application/x-www-form-urlencoded")
-                        .POST(HttpRequest.BodyPublishers.ofString("code=" + encode(code.group(1)) + "&accept=Yes")));
+                        .POST(HttpRequest.BodyPublishers
+                            .ofString(code.group(1) + "=" + encode(code.group(2)) + "&accept=Yes")));
                 }
                 else {
                     throw new IllegalStateException("unexpected page: " + text(html));

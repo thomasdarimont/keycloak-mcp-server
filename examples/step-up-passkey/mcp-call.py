@@ -104,8 +104,9 @@ def login(username, password, scope):
         elif 'name="accept"' in html:
             asked = re.findall(r"<li>\s*<span>\s*([^<]+?)\s*</span>", html)
             print("consent page: " + "; ".join(asked), file=sys.stderr)
-            code = re.search(r'name="code" value="([^"]+)"', html).group(1)
-            status, html, headers = send(target, {"code": code, "accept": "Yes"})
+            # the hidden field is "code" up to Keycloak 26.8 and "session_code" after it
+            field, code = re.search(r'name="((?:session_)?code)" value="([^"]+)"', html).groups()
+            status, html, headers = send(target, {field: code, "accept": "Yes"})
         else:
             sys.exit("unexpected Keycloak page: " + re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()[:400])
     sys.exit("login did not finish")
