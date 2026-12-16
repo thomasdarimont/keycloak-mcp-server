@@ -159,7 +159,7 @@ with [run-modes](examples/run-modes/).
 
 ```shell
 ./mvnw test                                     # unit + in-process MCP tests, no Keycloak
-./mvnw verify -DskipITs=false                   # + integration tests against Keycloak 26.8.2 in Docker
+./mvnw verify -DskipITs=false                   # + integration tests against Keycloak 26.8.3 in Docker
 ./mvnw spotless:apply                           # format; `verify` fails on unformatted code
 conformance/run.sh                              # MCP conformance suite against the packaged server
 ```

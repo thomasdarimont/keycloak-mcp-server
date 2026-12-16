@@ -45,7 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @QuarkusTest
 class OpenApiAlignmentTest {
 
-    static final String VERSION = System.getProperty("keycloak.openapi.version", "26.8.2");
+    static final String VERSION = System.getProperty("keycloak.openapi.version", "26.8.3");
 
     @Inject
     ToolCatalog catalog;

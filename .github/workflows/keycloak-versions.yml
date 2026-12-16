@@ -1,4 +1,4 @@
-# The backend's integration tests against other Keycloak versions than the one ci.yml uses (26.8.2).
+# The backend's integration tests against other Keycloak versions than the one ci.yml uses (26.8.3).
 #
 #   oldest   the oldest release of the baseline (CapabilityDiscovery.BASELINE_VERSION, docs/keycloak-versions.md);
 #            must pass.

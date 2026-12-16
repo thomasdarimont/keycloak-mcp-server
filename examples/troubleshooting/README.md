@@ -21,7 +21,7 @@ The realm `shop` has one planted fault per question, and `seed.py` produces the 
 
 ```shell
 cd examples/troubleshooting
-docker compose up -d        # Keycloak 26.8.2 on http://localhost:8104 (admin / admin)
+docker compose up -d        # Keycloak 26.8.3 on http://localhost:8104 (admin / admin)
 ./seed.py                   # the symptoms: a slow login, erin's lockout, frank's loop (python3)
 ```
 

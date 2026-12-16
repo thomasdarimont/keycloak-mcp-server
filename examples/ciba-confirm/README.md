@@ -58,7 +58,7 @@ on it.
 
 ```shell
 cd examples/ciba-confirm
-docker compose up -d        # Keycloak 26.8.2 on http://localhost:8098 (admin / admin), the approver on http://localhost:8095
+docker compose up -d        # Keycloak 26.8.3 on http://localhost:8098 (admin / admin), the approver on http://localhost:8095
 ```
 
 The one-shot job `keycloak-init` then grants `keycloak-mcp` the permission to act for the realm's users

@@ -16,7 +16,7 @@ CIMD is an experimental Keycloak feature (`--features=cimd`) and the specificati
 ```shell
 cd examples/cimd-vscode
 ../../etc/mkcert.sh                 # once: a trusted certificate for localhost in .certs/, its CA in the trust stores
-docker compose up -d --wait         # Keycloak 26.8.2 on https://localhost:8100 (admin / admin)
+docker compose up -d --wait         # Keycloak 26.8.3 on https://localhost:8100 (admin / admin)
 docker compose logs keycloak-init   # the init job grants keycloak-mcp the permission to act for users
 ./server.sh                         # env/cimd.env; the MCP server on http://localhost:8101
 ```

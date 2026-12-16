@@ -1,4 +1,4 @@
-# Keycloak 26.8.2 on https://localhost:8100 (admin / admin) with Client ID Metadata Documents and token exchange
+# Keycloak 26.8.3 on https://localhost:8100 (admin / admin) with Client ID Metadata Documents and token exchange
 # delegation, the demo realm imported from realms/ on the first start. The realm has no OAuth client for the MCP
 # client, only the MCP server's own client keycloak-mcp: see README.md.
 #
@@ -7,7 +7,7 @@
 #   docker compose down -v        # reset everything
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.2-5
+    image: quay.io/keycloak/keycloak:26.8.3-0
     command: ["start-dev", "--import-realm"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
@@ -38,7 +38,7 @@ services:
 
   # The one setting a realm import cannot carry: the Admin Permissions grant that lets keycloak-mcp act for users.
   keycloak-init:
-    image: quay.io/keycloak/keycloak:26.8.2-5
+    image: quay.io/keycloak/keycloak:26.8.3-0
     entrypoint: ["/bin/bash", "/grant-delegation.sh"]
     environment:
       REALMS: demo

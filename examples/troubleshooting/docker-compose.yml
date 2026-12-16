@@ -1,4 +1,4 @@
-# Troubleshooting with read-only access: Keycloak 26.8.2 with a realm `shop` that has one planted fault per question
+# Troubleshooting with read-only access: Keycloak 26.8.3 with a realm `shop` that has one planted fault per question
 # (a redirect loop, a user who cannot sign in, slow logins), and the MCP server as a service account that may only
 # read. See README.md.
 #
@@ -8,7 +8,7 @@
 #   docker compose down -v                        # reset everything (the realm is re-imported on the next start)
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.2-5
+    image: quay.io/keycloak/keycloak:26.8.3-0
     command: ["start-dev", "--import-realm"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin

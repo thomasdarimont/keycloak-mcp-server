@@ -4,7 +4,7 @@
 #   .github/scripts/dist-smoke.sh <unpacked distribution> [<realm import file>]
 #
 # Starts the server with bin/kcmcp.sh from a directory other than the distribution's, with a --config file given as a
-# relative path, and initializes an MCP session; then with two system files in conf/systems/. With a realm file, also starts Keycloak 26.8.2 in Docker with that
+# relative path, and initializes an MCP session; then with two system files in conf/systems/. With a realm file, also starts Keycloak 26.8.3 in Docker with that
 # realm imported, starts the server again with the service-account scenario against it, and runs keycloak_user_search
 # through the MCP protocol: the packaged server administering a real Keycloak. Keycloak is pulled and started in the
 # background at the beginning, so that it boots while the steps that do not need it run.
@@ -13,7 +13,7 @@ DIST=$1
 REALM=${2:-}
 PORT=${PORT:-8085}
 KC_PORT=${KC_PORT:-18080}
-KC_IMAGE=${KC_IMAGE:-quay.io/keycloak/keycloak:26.8.2-3}
+KC_IMAGE=${KC_IMAGE:-quay.io/keycloak/keycloak:26.8.3-0}
 INIT='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"smoke","version":"0"}}}'
 
 SERVER_PID=""

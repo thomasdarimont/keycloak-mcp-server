@@ -62,7 +62,7 @@ actor, see [Delegation without a consent page](#delegation-without-a-consent-pag
 
 ```shell
 cd examples/xaa
-docker compose up -d --wait   # Keycloak 26.8.2 on http://localhost:8101 (admin / admin), enterprise IdP on :8102
+docker compose up -d --wait   # Keycloak 26.8.3 on http://localhost:8101 (admin / admin), enterprise IdP on :8102
 docker compose logs keycloak-init   # the init job grants keycloak-mcp the delegate permission
 ```
 
@@ -115,7 +115,7 @@ Edit `idp/policy.json` (re-read on every request) to move users between groups o
 
 | thing | details |
 |---|---|
-| Keycloak | 26.8.2 with `--features=identity-assertion-jwt` (experimental, draft revision 01, accepting side only) and `token-exchange-delegation,parameterized-scopes` (preview). Realm `acme` with *Admin Permissions* on: events `JWT_AUTHORIZATION_GRANT`, `JWT_AUTHORIZATION_GRANT_ERROR` (with `identity_provider_user_id`), `TOKEN_EXCHANGE`, `TOKEN_EXCHANGE_ERROR`, admin events |
+| Keycloak | 26.8.3 with `--features=identity-assertion-jwt` (experimental, draft revision 01, accepting side only) and `token-exchange-delegation,parameterized-scopes` (preview). Realm `acme` with *Admin Permissions* on: events `JWT_AUTHORIZATION_GRANT`, `JWT_AUTHORIZATION_GRANT_ERROR` (with `identity_provider_user_id`), `TOKEN_EXCHANGE`, `TOKEN_EXCHANGE_ERROR`, admin events |
 | identity provider `enterprise` | `keycloak-oidc`, issuer `http://localhost:8102`, JWKS `http://idp:8102/jwks`; `jwtAuthorizationGrantEnabled`, no assertion reuse, max assertion lifetime 300 s; `linkOnly`, hidden on the login page |
 | client `agent` | the MCP client's registration at the authorization server: confidential (`agent-at-acme`), no browser flow, no service account; `oauth2.jwt.authorization.grant.enabled`, `…grant.idp=enterprise`. *Full scope allowed* off and no `kc-admin-api` scope: its tokens carry no roles and open the MCP server only. Audience mappers `http://localhost:8103` and `keycloak-mcp`, two hardcoded claim mappers for `may_act` |
 | client `keycloak-mcp` | the MCP server's client, the actor: confidential (`keycloak-mcp-secret`), service account **without any admin role** and with a fixed id in the realm file (the `may_act` mapper names it), *Standard Token Exchange* on, *Full scope allowed* off with the role scope `realm-management` `realm-admin` (`clientScopeMappings`): the most a delegated token may carry |

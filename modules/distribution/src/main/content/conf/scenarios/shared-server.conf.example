@@ -16,7 +16,7 @@ kc-mcp.systems.default.grant-type=client_credentials
 kc-mcp.systems.default.client-id=mcp-admin
 kc-mcp.systems.default.client-secret=change-me
 # The server's client holds no admin role and cannot read Keycloak's server info, so the version is stated.
-kc-mcp.systems.default.version=26.8.2
+kc-mcp.systems.default.version=26.8.3
 kc-mcp.systems.default.default-realm=demo
 kc-mcp.systems.default.allowed-realms=demo
 kc-mcp.tools.exposure=hybrid

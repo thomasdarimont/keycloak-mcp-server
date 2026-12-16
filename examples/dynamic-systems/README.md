@@ -62,7 +62,7 @@ curl -s -X PUT https://mcp-admin.localhost:8091/api/admin/systems/acme \
     "clientAuth": "private_key_jwt",
     "defaultRealm": "acme-dev",
     "allowedRealms": ["acme-dev"],
-    "version": "26.8.2",
+    "version": "26.8.3",
     "signingKey": "generate"
   }' | jq .
 ```
@@ -183,7 +183,7 @@ A='Authorization: Bearer demo-admin-token'
 # a: register it; the client will live in master, no realm is named yet
 curl -s -X PUT https://mcp-admin.localhost:8091/api/admin/systems/globex -H "$A" -H 'Content-Type: application/json' -d '{
     "displayName": "Globex Corp.", "url": "https://globex.localhost:8089", "authRealm": "master",
-    "clientId": "keycloak-mcp-server", "clientAuth": "private_key_jwt", "version": "26.8.2",
+    "clientId": "keycloak-mcp-server", "clientAuth": "private_key_jwt", "version": "26.8.3",
     "signingKey": "generate"}' | jq .
 # b: the client for that Keycloak, as JSON and as a kcadm script; run the script there
 curl -s -H "$A" 'https://mcp-admin.localhost:8091/api/admin/systems/globex/client-setup?roles=admin' \

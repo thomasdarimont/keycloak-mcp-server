@@ -1,6 +1,6 @@
 # Demo: the distribution against a Keycloak in Docker, users logging in
 
-One Keycloak 26.8.2 on <http://localhost:8080> with a `demo` realm, the keycloak-mcp-server distribution on
+One Keycloak 26.8.3 on <http://localhost:8080> with a `demo` realm, the keycloak-mcp-server distribution on
 <http://localhost:9080>, users logging in through LM Studio, the server authenticating with `private_key_jwt`.
 Every Admin API call runs with a delegated token (Keycloak 26.8 token exchange delegation, preview): the user
 consents at login to the server's client `keycloak-mcp-server` acting on their behalf, Keycloak exchanges the user's
@@ -26,7 +26,7 @@ MCP client logs the user in at the right realm.
 
 | file | purpose |
 |---|---|
-| `docker-compose.yml` | Keycloak 26.8.2 on :8080 with the features `token-exchange-delegation` and `parameterized-scopes`, imports `realms/` on the first start, reaches the host as `host.docker.internal` |
+| `docker-compose.yml` | Keycloak 26.8.3 on :8080 with the features `token-exchange-delegation` and `parameterized-scopes`, imports `realms/` on the first start, reaches the host as `host.docker.internal` |
 | `realms/demo-realm.json` | the demo realm with Admin Permissions on: clients `mcp-consumer` (consent required) and `keycloak-mcp-server` (the actor, `realm-admin` in its role scope, no role on its service account), groups `/mcp-admins` and `/mcp-support`, the users |
 | `clients/*.json` | the same two clients and the management UI's `keycloak-mcp-ui` for the master realm, created by `setup.sh` (an import cannot touch `master`); `keycloak-mcp-server` and `keycloak-mcp-ui` get the `admin` role in their role scope |
 | `init/grant-delegation.sh` | the Admin Permissions grant that lets `keycloak-mcp-server` act on behalf of a realm's users; run by `setup.sh` inside the Keycloak container for `master` and `demo` (a realm import cannot carry it) |

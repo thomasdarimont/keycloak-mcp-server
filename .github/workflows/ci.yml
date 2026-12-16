@@ -1,7 +1,7 @@
 # Build, test and package on every push to main and every pull request.
 #
 #   build        ./mvnw verify -Pdist with the integration tests: formatter check (spotless), unit tests, the storage
-#                tests on H2 and the backend tests against Keycloak 26.8.2 in Docker (Testcontainers); the
+#                tests on H2 and the backend tests against Keycloak 26.8.3 in Docker (Testcontainers); the
 #                frontend is built by the frontend-maven-plugin (Node and npm packages cached). Uploads the
 #                packaged server for the two jobs below.
 #   conformance  the MCP conformance suite against the packaged server (conformance/run.sh); fails only on

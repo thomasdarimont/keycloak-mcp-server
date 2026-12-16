@@ -1,4 +1,4 @@
-# The Keycloak of this example: 26.8.2 on http://localhost:8080 (admin / admin), the demo realm imported from
+# The Keycloak of this example: 26.8.3 on http://localhost:8080 (admin / admin), the demo realm imported from
 # realms/ on the first start. The MCP server runs on the host (bin/kcmcp.sh, port 9080); Keycloak reaches its JWKS as
 # host.docker.internal:9080.
 #
@@ -6,7 +6,7 @@
 #   ./setup.sh                    # then: master realm clients and user, the delegation grants, the server's key
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.2-5
+    image: quay.io/keycloak/keycloak:26.8.3-0
     command: ["start-dev", "--import-realm"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin

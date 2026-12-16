@@ -1,4 +1,4 @@
-# CIBA confirmation demo: Keycloak 26.8.2 with the CIBA grant and its HTTP authentication channel pointing at a small
+# CIBA confirmation demo: Keycloak 26.8.3 with the CIBA grant and its HTTP authentication channel pointing at a small
 # "approver" service that stands in for the user's device, plus the optional MCP server. See README.md.
 #
 #   docker compose up -d                          # Keycloak on http://localhost:8098 (admin / admin), approver on :8095, permission granted
@@ -6,7 +6,7 @@
 #   docker compose down -v                        # reset everything (the realm is re-imported on the next start)
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.2-5
+    image: quay.io/keycloak/keycloak:26.8.3-0
     command: ["start-dev", "--import-realm"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
@@ -56,7 +56,7 @@ services:
 
   # The one setting a realm import cannot carry: the Admin Permissions grant that lets keycloak-mcp act for users.
   keycloak-init:
-    image: quay.io/keycloak/keycloak:26.8.2-5
+    image: quay.io/keycloak/keycloak:26.8.3-0
     entrypoint: ["/bin/bash", "/grant-delegation.sh"]
     volumes:
       - ./init/grant-delegation.sh:/grant-delegation.sh:ro

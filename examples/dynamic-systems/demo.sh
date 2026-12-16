@@ -59,7 +59,7 @@ SYSTEM=$(admin -X PUT "$MCP/api/admin/systems/acme" -d @- <<'JSON'
   "clientAuth": "private_key_jwt",
   "defaultRealm": "acme-dev",
   "allowedRealms": ["acme-dev"],
-  "version": "26.8.2",
+  "version": "26.8.3",
   "signingKey": "generate"
 }
 JSON
@@ -67,7 +67,7 @@ JSON
 echo "$SYSTEM" | jq .
 if echo "$SYSTEM" | jq -e '.error == "signing_key_exists"' >/dev/null; then
   echo "(already registered with a key; replacing the settings, keeping the key)"
-  SYSTEM=$(admin -X PUT "$MCP/api/admin/systems/acme" -d "$(echo '{}' | jq '. + {"displayName":"ACME Corp.","description":"ACME'"'"'s Keycloak, administered through the MCP server","url":"https://acme.localhost:8090","authRealm":"acme-dev","defaultRealm":"acme-dev","allowedRealms":["acme-dev"],"version":"26.8.2","signingKey":"existing"}')")
+  SYSTEM=$(admin -X PUT "$MCP/api/admin/systems/acme" -d "$(echo '{}' | jq '. + {"displayName":"ACME Corp.","description":"ACME'"'"'s Keycloak, administered through the MCP server","url":"https://acme.localhost:8090","authRealm":"acme-dev","defaultRealm":"acme-dev","allowedRealms":["acme-dev"],"version":"26.8.3","signingKey":"existing"}')")
 fi
 # the address is the same for Keycloak inside the compose network and from the host
 JWKS_URL=$(echo "$SYSTEM" | jq -r .signingKey.jwksUrl)
@@ -162,7 +162,7 @@ export MCP_CALL_QUIET=1                             # the login and consent step
 
 if [ -z "$SKIP_ADOPT" ]; then
   step "5a. a second Keycloak, Globex' ($GLOBEX_KEYCLOAK): registered as the system 'globex', its client lives in master"
-  GLOBEX_SYSTEM='{"displayName":"Globex Corp.","description":"Globex\u0027 Keycloak, its realms adopted one by one","url":"https://globex.localhost:8089","authRealm":"master","clientId":"keycloak-mcp-server","clientAuth":"private_key_jwt","version":"26.8.2"}'
+  GLOBEX_SYSTEM='{"displayName":"Globex Corp.","description":"Globex\u0027 Keycloak, its realms adopted one by one","url":"https://globex.localhost:8089","authRealm":"master","clientId":"keycloak-mcp-server","clientAuth":"private_key_jwt","version":"26.8.3"}'
   GLOBEX=$(admin -X PUT "$MCP/api/admin/systems/globex" -d "$(jq -c '. + {signingKey: "generate"}' <<<"$GLOBEX_SYSTEM")")
   if jq -e '.error == "signing_key_exists"' >/dev/null <<<"$GLOBEX"; then
     echo "(already registered with a key; keeping the key and the realms adopted so far)"

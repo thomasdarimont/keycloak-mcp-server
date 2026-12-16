@@ -41,7 +41,7 @@ SYSTEM=$(admin -X PUT "$ADMIN/api/admin/systems/acme" -d @- <<'JSON'
   "clientAuth": "private_key_jwt",
   "defaultRealm": "acme-dev",
   "allowedRealms": ["acme-dev"],
-  "version": "26.8.2",
+  "version": "26.8.3",
   "signingKey": "generate"
 }
 JSON

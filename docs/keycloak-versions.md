@@ -4,7 +4,7 @@
 
 The baseline, how version and feature requirements of tools are checked and explained, and how the tool surface is kept aligned with the Admin REST API of a Keycloak release.
 
-Baseline **Keycloak 26.8** (OpenAPI alignment, integration tests against 26.8.0, 26.8.2 and nightly). Newer
+Baseline **Keycloak 26.8** (OpenAPI alignment, integration tests against 26.8.0, 26.8.3 and nightly). Newer
 expected to work; older unchecked. Since
 26.8.2 the Admin API requires the `kc-admin-api` client scope on the calling client ([Access levels](security.md#access-levels)).
 
@@ -34,7 +34,7 @@ expected to work; older unchecked. Since
 
 - Every tool declares its Admin REST operations (`ToolSpec.api(...)`, `ApiOperation`): method, path, argument → path/query
   parameter, body fields written.
-- `OpenApiAlignmentTest` checks against `src/test/resources/openapi/keycloak-<version>.json` (26.8.2 checked in):
+- `OpenApiAlignmentTest` checks against `src/test/resources/openapi/keycloak-<version>.json` (26.8.3 checked in):
   operation exists, not deprecated, parameters and body fields exist with compatible types/enums. Unexposed spec
   parameters: drift report.
 - Server info and user storage sync are missing from the published document: marked `unspecified` with a reason.

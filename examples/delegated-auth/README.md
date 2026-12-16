@@ -45,7 +45,7 @@ the MCP authorization specification, and the server does not offer it. Without d
 
 ```shell
 cd examples/delegated-auth
-docker compose up -d        # Keycloak 26.8.2 on http://localhost:8096 (admin / admin); the init job grants the permission
+docker compose up -d        # Keycloak 26.8.3 on http://localhost:8096 (admin / admin); the init job grants the permission
 docker compose logs keycloak-init
 ```
 
@@ -77,7 +77,7 @@ clients want the server on the host. IntelliJ: `.run/` has `quarkus:dev (delegat
 
 | thing | details |
 |---|---|
-| Keycloak | 26.8.2 with `--features=token-exchange-delegation,parameterized-scopes`; realm `demo` with *Admin Permissions* (FGAP V2) on, login and admin events on |
+| Keycloak | 26.8.3 with `--features=token-exchange-delegation,parameterized-scopes`; realm `demo` with *Admin Permissions* (FGAP V2) on, login and admin events on |
 | `mcp-consumer` | public PKCE client MCP clients log the user in with. **Consent required** (Keycloak insists for delegation scopes). Redirect URIs: LM Studio's `http://127.0.0.1:33389/mcp-oauth-callback` and `http://localhost:9999/*` for `mcp-call.py`. An audience mapper adds `aud=keycloak-mcp` so a login *without* the delegation scope still reaches the server and gets an explanation instead of a 401 |
 | `keycloak-mcp` | the actor: confidential (`keycloak-mcp-secret`), service account **without any admin role**, *Standard Token Exchange* on, *Full scope allowed* off with a role scope of `realm-management` `view-realm, view-users, manage-users, query-users, query-groups, view-events` (`clientScopeMappings` in the realm file). Default scopes include `kc-admin-api`, the audience Keycloak 26.8.2 wants on Admin API tokens |
 | Admin Permissions | `init/grant-delegation.sh` (kcadm, idempotent): client policy *keycloak-mcp may act for users* + scope permission *delegate to keycloak-mcp* on the Users resource type with the `delegate` scope. Restrict it to a group with a Groups permission and the `delegate-members` scope instead |

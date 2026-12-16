@@ -14,7 +14,7 @@
               <entry key="KC_MCP_SYSTEMS_DEFAULT_GRANT_TYPE" value="client_credentials" />
               <entry key="KC_MCP_SYSTEMS_DEFAULT_CLIENT_ID" value="keycloak-mcp" />
               <entry key="KC_MCP_SYSTEMS_DEFAULT_CLIENT_SECRET" value="keycloak-mcp-secret" />
-              <entry key="KC_MCP_SYSTEMS_DEFAULT_VERSION" value="26.8.2" />
+              <entry key="KC_MCP_SYSTEMS_DEFAULT_VERSION" value="26.8.3" />
               <entry key="KC_MCP_SYSTEMS_DEFAULT_DEFAULT_REALM" value="demo" />
               <entry key="KC_MCP_SYSTEMS_DEFAULT_ALLOWED_REALMS" value="demo" />
               <entry key="KC_MCP_ALLOWED_HOSTS" value="localhost:8080" />
