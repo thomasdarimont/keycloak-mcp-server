@@ -66,7 +66,7 @@ services:
         condition: service_healthy
 
   mailpit:
-    image: axllent/mailpit:v1.34
+    image: axllent/mailpit:v1.35
     environment:
       MP_SMTP_AUTH_ACCEPT_ANY: "1"
       MP_SMTP_AUTH_ALLOW_INSECURE: "1"
