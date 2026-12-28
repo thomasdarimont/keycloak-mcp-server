@@ -32,10 +32,10 @@
         <quarkus.platform.version>3.40.2</quarkus.platform.version>
         <quarkus-mcp-server.version>2.1.0</quarkus-mcp-server.version>
         <skipITs>true</skipITs>
-        <surefire-plugin.version>3.6.1</surefire-plugin.version>
+        <surefire-plugin.version>3.7.0</surefire-plugin.version>
         <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
         <!-- pinned above the Quarkus platform's 2.21.7 for the jackson-databind CVE fix; drop once the platform catches up -->
-        <jackson.version>2.21.9</jackson.version>
+        <jackson.version>2.21.10</jackson.version>
         <auto-service.version>1.1.1</auto-service.version>
         <jandex-maven-plugin.version>3.6.1</jandex-maven-plugin.version>
         <quarkus-web-bundler.version>4.0.0</quarkus-web-bundler.version>
